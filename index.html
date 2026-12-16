@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOTDue — Free USDOT MCS-150, IFTA, UCR &amp; Form 2290 Deadline Calculator (2026–2027)</title>
+  <title>CarrierDue — Free USDOT MCS-150, IFTA, UCR &amp; Form 2290 Deadline Calculator (2026–2027)</title>
   <meta name="description" content="Free instant USDOT number decoder and federal trucking compliance deadline calculator for FMCSA MCS-150 biennial updates, UCR, IRS Form 2290 HVUT, IFTA quarterly fuel tax, Annual DOT Inspection, and Medical Card with .ics export." />
   <link rel="canonical" href="https://ndabney562.github.io/dotdue-usdot-calculator/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "DOTDue USDOT MCS-150, IFTA & Form 2290 Calculator",
+    "name": "CarrierDue USDOT MCS-150, IFTA & Form 2290 Calculator",
     "url": "https://ndabney562.github.io/dotdue-usdot-calculator/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any",
@@ -160,7 +160,7 @@
   <div class="wrap">
     <header>
       <span class="eyebrow">100% Client-Side &bull; Zero Sign-Up &bull; Verified FMCSA / IRS Rules</span>
-      <h1>DOTDue: USDOT MCS-150, IFTA &amp; Form 2290 Deadline Calculator</h1>
+      <h1>CarrierDue: USDOT MCS-150, IFTA &amp; Form 2290 Deadline Calculator</h1>
       <p class="subtitle">Enter your USDOT number to decode your exact FMCSA MCS-150 biennial filing month and year parity, plus UCR, IRS Form 2290 HVUT, IFTA quarterly weekend rollovers, Annual DOT Inspection, and Medical Card dates.</p>
     </header>
 
@@ -196,7 +196,8 @@
 
     <div class="callout">
       <h2>Need offline iPhone reminders in the cab (no cell signal required)?</h2>
-      <p><strong>DOTDue for iOS</strong> runs 100% on-device with zero accounts, zero tracking, multi-truck fleet profiles, and 60/30/14/7-day local push alerts. Running an LLC or paying quarterly estimated taxes? Try our free <a href="https://ndabney562.github.io/quarterdue-tax-calculator/" class="citation">QuarterDue Tax &amp; US LLC Calculator</a>.</p>
+      <p><strong>CarrierDue for iOS</strong> runs 100% on-device with zero accounts, zero tracking, multi-truck fleet profiles, and 60/30/14/7-day local push alerts. Running an LLC or paying quarterly estimated taxes? Try our free <a href="https://ndabney562.github.io/quarterdue-tax-calculator/" class="citation">QuarterDue Tax &amp; US LLC Calculator</a>.</p>
+      <p style="margin-top:12px;"><a href="https://apps.apple.com/app/id6848343193" class="btn" style="text-decoration:none;" target="_blank" rel="noopener noreferrer">Get CarrierDue on the App Store &rarr;</a></p>
     </div>
 
     <footer>
@@ -361,7 +362,7 @@
 
     function downloadICS() {
       if (!currentDeadlines.length) return;
-      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DOTDue//FMCSA Compliance Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:DOTDue Compliance Deadlines"];
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CarrierDue//FMCSA Compliance Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:CarrierDue Compliance Deadlines"];
       const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
       for (const ev of currentDeadlines) {
         const next = new Date(ev.due.getTime() + 86400000);
@@ -382,7 +383,7 @@
       const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "dotdue-compliance-deadlines.ics";
+      a.download = "carrierdue-compliance-deadlines.ics";
       a.click();
       URL.revokeObjectURL(a.href);
     }
